@@ -1,0 +1,68 @@
+# Credenciais locais (nunca commitar)
+src/PicPaySimplificado.Api/secret.json
+**/secret.json
+!**/secret.example.json
+
+# Build / .NET
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+*.user
+*.userosscache
+*.suo
+*.cache
+**/project.lock.json
+**/project.fragment.lock.json
+artifacts/
+TestResults/
+[Tt]est[Rr]esult*/
+*.trx
+coverage*.json
+coverage*.xml
+*.coverage
+*.coveragexml
+
+# NuGet (pacotes restaurados em máquina local)
+**/packages/*
+!**/packages/build/
+
+# Rider / JetBrains
+.idea/
+*.sln.iml
+
+# Visual Studio
+.vs/
+*.rsuser
+
+# VS Code (opcional: remova a linha abaixo se quiser versionar .vscode/)
+.vscode/*
+!.vscode/settings.json.example
+
+# Terraform
+run/terraform/.terraform/
+run/terraform/*.tfstate
+run/terraform/*.tfstate.*
+run/terraform/*.tfvars
+!run/terraform/*.tfvars.example
+run/terraform/crash.log
+run/terraform/override.tf
+run/terraform/override.tf.json
+*_override.tf
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs e temporários
+*.log
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Docker / local
+.env
+.env.*
+!.env.example

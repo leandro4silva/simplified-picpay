@@ -1,0 +1,29 @@
+global:
+  domain: argocd.local
+
+configs:
+  params:
+    server.insecure: true
+  cm:
+    timeout.reconciliation: 30s
+    statusbadge.enabled: true
+  secret:
+    argocdServerAdminPassword: ${argocd_admin_password}
+
+server:
+  replicas: 1
+  service:
+    type: ClusterIP
+  ingress:
+    enabled: false
+
+controller:
+  metrics:
+    enabled: true
+
+repoServer:
+  autoscaling:
+    enabled: false
+
+applicationSet:
+  enabled: true

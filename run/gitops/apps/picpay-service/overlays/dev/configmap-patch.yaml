@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: picpay-service-config
+data:
+  ASPNETCORE_ENVIRONMENT: "Development"
+  Swagger__Enabled: "true"
+  # Kind + Docker Desktop: OTEL pode gerar SIGSEGV (139). Nome sem __ para env válida no kubelet.
+  PICPAY_OBSERVABILITY_DISABLED: "true"
+  Observability__Disabled: "true"
+  # JIT + proteção W^X em alguns kernels/containerd → SIGSEGV no startup (.NET em container).
+  DOTNET_EnableWriteXorExecute: "0"

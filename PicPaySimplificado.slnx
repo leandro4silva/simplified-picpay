@@ -1,0 +1,56 @@
+<Solution>
+  <Folder Name="/run/" />
+  <Folder Name="/run/gitops/" />
+  <Folder Name="/run/gitops/apps/">
+    <File Path="gitops/apps/picpay-service/argocd-application-dev.yaml" />
+    <File Path="gitops/apps/picpay-service/argocd-application-prod.yaml" />
+  </Folder>
+  <Folder Name="/run/gitops/apps/base/">
+    <File Path="gitops/apps/picpay-service/base/configmap.yaml" />
+    <File Path="gitops/apps/picpay-service/base/deployment.yaml" />
+    <File Path="gitops/apps/picpay-service/base/ingress.yaml" />
+    <File Path="gitops/apps/picpay-service/base/kustomization.yaml" />
+    <File Path="gitops/apps/picpay-service/base/namespace.yaml" />
+    <File Path="gitops/apps/picpay-service/base/postgres.yaml" />
+    <File Path="gitops/apps/picpay-service/base/secret.yaml" />
+    <File Path="gitops/apps/picpay-service/base/service.yaml" />
+  </Folder>
+  <Folder Name="/run/gitops/apps/overlays/" />
+  <Folder Name="/run/gitops/apps/overlays/dev/">
+    <File Path="gitops/apps/picpay-service/overlays/dev/kustomization.yaml" />
+  </Folder>
+  <Folder Name="/run/gitops/apps/overlays/prod/">
+    <File Path="gitops/apps/picpay-service/overlays/prod/kustomization.yaml" />
+  </Folder>
+  <Folder Name="/run/gitops/monitoring/">
+    <File Path="gitops/monitoring/argocd-application-monitoring.yaml" />
+    <File Path="gitops/monitoring/dashboards/dashboard-picpay-api.yaml" />
+    <File Path="gitops/monitoring/kustomization.yaml" />
+    <File Path="gitops/monitoring/servicemonitors/servicemonitor-picpay-service.yaml" />
+  </Folder>
+  <Folder Name="/run/scripts/">
+    <File Path="scripts/bootstrap.sh" />
+  </Folder>
+  <Folder Name="/run/terraform/">
+    <File Path="terraform/main.tf" />
+    <File Path="terraform/outputs.tf" />
+    <File Path="terraform/variables.tf" />
+  </Folder>
+  <Folder Name="/run/terraform/helm-values/">
+    <File Path="terraform/helm-values/argocd-values.yaml" />
+    <File Path="terraform/helm-values/grafana-values.yaml" />
+    <File Path="terraform/helm-values/prometheus-values.yaml" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/PicPaySimplificado.Api/PicPaySimplificado.Api.csproj" />
+    <Project Path="src/PicPaySimplificado.Application/PicPaySimplificado.Application.csproj" />
+    <Project Path="src/PicPaySimplificado.Domain/PicPaySimplificado.Domain.csproj" />
+    <Project Path="src/PicPaySimplificado.Infra.Data.EF/PicPaySimplificado.Infra.Data.EF.csproj" />
+    <Project Path="src/PicPaySimplificado.Infra.Http/PicPaySimplificado.Infra.Http.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PicPaySimplificado.EndToEndTests/PicPaySimplificado.EndToEndTests.csproj" />
+    <Project Path="tests/PicPaySimplificado.IntegrationTests/PicPaySimplificado.IntegrationTests.csproj" />
+    <Project Path="tests/PicPaySimplificado.UnitTests/PicPaySimplificado.UnitTests.csproj" />
+  </Folder>
+</Solution>

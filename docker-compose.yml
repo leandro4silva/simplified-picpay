@@ -1,0 +1,37 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: picpay_postgres
+    environment:
+      POSTGRES_DB: picpay_db
+      POSTGRES_USER: picpay
+      POSTGRES_PASSWORD: picpay
+    ports:
+      - "5432:5432"
+    volumes:
+      - picpay_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U picpay -d picpay_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: src/PicPaySimplificado.Api/Dockerfile
+    container_name: picpay_api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=picpay_db;Username=picpay;Password=picpay
+      ExternalServices__BaseUrl: https://util.devi.tools/
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  picpay_postgres_data:

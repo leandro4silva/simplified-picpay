@@ -1,0 +1,8 @@
+**/bin/
+**/obj/
+**/secret.json
+.git/
+.vs/
+.idea/
+**/*.user
+**/*.suo

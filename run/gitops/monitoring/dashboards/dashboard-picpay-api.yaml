@@ -1,0 +1,51 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: picpay-api-dashboard
+  labels:
+    grafana_dashboard: "1"
+data:
+  picpay-api-dashboard.json: |
+    {
+      "id": null,
+      "uid": "picpay-api",
+      "title": "PicPay API Overview",
+      "schemaVersion": 39,
+      "version": 1,
+      "refresh": "10s",
+      "panels": [
+        {
+          "type": "timeseries",
+          "title": "HTTP Request Duration (p95)",
+          "gridPos": { "h": 8, "w": 24, "x": 0, "y": 0 },
+          "targets": [
+            {
+              "expr": "histogram_quantile(0.95, sum(rate(http_server_request_duration_seconds_bucket{job=~\".*picpay-service.*\"}[5m])) by (le))",
+              "legendFormat": "p95"
+            }
+          ]
+        },
+        {
+          "type": "timeseries",
+          "title": "Request Rate",
+          "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+          "targets": [
+            {
+              "expr": "sum(rate(http_server_request_duration_seconds_count{job=~\".*picpay-service.*\"}[1m]))",
+              "legendFormat": "req/s"
+            }
+          ]
+        },
+        {
+          "type": "timeseries",
+          "title": "Error Rate",
+          "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+          "targets": [
+            {
+              "expr": "sum(rate(http_server_request_duration_seconds_count{job=~\".*picpay-service.*\",status_code=~\"5..\"}[5m]))",
+              "legendFormat": "5xx"
+            }
+          ]
+        }
+      ]
+    }

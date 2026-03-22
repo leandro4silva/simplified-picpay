@@ -1,0 +1,76 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: picpay-service
+  labels:
+    app: picpay-service
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: picpay-service
+  template:
+    metadata:
+      labels:
+        app: picpay-service
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: "/metrics"
+        prometheus.io/port: "8080"
+    spec:
+      # Sem seccomp RuntimeDefault aqui: em Kind/containerd + .NET 10 pode gerar SIGSEGV (exit 139) no startup.
+      # runAsNonRoot fica só no container da API; busybox (init) roda como root.
+      # Kind: use localhost:5001 so containerd applies the registry mirror → kind-registry:5000
+      initContainers:
+        - name: wait-for-postgres
+          image: busybox:1.36
+          command:
+            - sh
+            - -c
+            - "until nc -z postgres 5432; do echo waiting for postgres; sleep 2; done"
+      containers:
+        - name: api
+          image: localhost:5001/picpay-service:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+              name: http
+          envFrom:
+            - configMapRef:
+                name: picpay-service-config
+            - secretRef:
+                name: picpay-service-secrets
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 768Mi
+          # Migrate roda antes de app.Run(): sem HTTP por alguns segundos. startupProbe evita que o liveness mate o container.
+          startupProbe:
+            httpGet:
+              path: /health/live
+              port: http
+            failureThreshold: 60
+            periodSeconds: 5
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: http
+            initialDelaySeconds: 15
+            timeoutSeconds: 2
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: http
+            initialDelaySeconds: 10
+            timeoutSeconds: 2
+            periodSeconds: 10

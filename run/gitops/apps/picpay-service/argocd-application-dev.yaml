@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: picpay-service-dev
+  namespace: argocd
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: apps
+  source:
+    # Ajuste para o seu repositório real. Path relativo à raiz do repo (este projeto usa run/gitops/...).
+    repoURL: https://github.com/your-org/picpay-simplificado.git
+    targetRevision: HEAD
+    path: run/gitops/apps/picpay-service/overlays/dev
+  syncPolicy:
+    # Sem sync automático por padrão: com repo placeholder / kubectl apply local, selfHeal revertia o ConfigMap (Swagger).
+    syncOptions:
+      - CreateNamespace=true

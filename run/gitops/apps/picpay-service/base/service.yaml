@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: picpay-service
+  labels:
+    app: picpay-service
+spec:
+  selector:
+    app: picpay-service
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

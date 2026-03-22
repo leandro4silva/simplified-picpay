@@ -1,0 +1,27 @@
+adminUser: admin
+adminPassword: ${grafana_admin_password}
+
+service:
+  type: ClusterIP
+  port: 80
+
+persistence:
+  enabled: false
+
+sidecar:
+  dashboards:
+    enabled: true
+    searchNamespace: ALL
+    label: grafana_dashboard
+  datasources:
+    enabled: true
+
+datasources:
+  datasources.yaml:
+    apiVersion: 1
+    datasources:
+      - name: Prometheus
+        type: prometheus
+        access: proxy
+        isDefault: true
+        url: http://monitoring-stack-kube-prom-prometheus.monitoring.svc.cluster.local:9090
